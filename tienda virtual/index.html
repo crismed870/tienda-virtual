@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LapTopia | Tienda Virtual de Computadores Portátiles</title>
+    <meta name="description" content="Encuentra los mejores computadores portátiles: ultrabooks, portátiles gaming y estaciones de trabajo premium. Envío rápido y garantía.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line><line x1="12" y1="17" x2="12" y2="20"></line></svg>
+                <span>Lap<span class="gradient-text">Topia</span></span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Buscar portátiles por modelo, procesador, tarjeta gráfica...">
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <!-- Auth Button/Status -->
+                <div id="auth-status-container">
+                    <button id="btn-login-trigger" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span>Iniciar Sesión</span>
+                    </button>
+                </div>
+
+                <!-- Cart Trigger -->
+                <button id="btn-cart-trigger" class="btn btn-cart">
+                    <div class="cart-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span id="cart-badge" class="cart-badge">0</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Tecnología Premium</span>
+            <h1 class="hero-title">Potencia sin límites para tus <span class="gradient-text">grandes ideas</span></h1>
+            <p class="hero-subtitle">Descubre nuestra exclusiva selección de computadores portátiles gaming, ultrabooks de aluminio y estaciones de trabajo de alto rendimiento.</p>
+            <div class="hero-buttons">
+                <a href="#catalog-section" class="btn btn-primary btn-lg">Explorar Catálogo</a>
+                <a href="#catalog-section" class="btn btn-outline btn-lg" id="hero-btn-gaming">Ver Gaming</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CATALOG CONTAINER -->
+    <main id="catalog-section" class="catalog-section container">
+        <div class="section-header">
+            <h2>Catálogo de Portátiles</h2>
+            <p>Filtra y encuentra el computador portátil ideal para tu trabajo o entretenimiento.</p>
+        </div>
+
+        <!-- Catalog Controls -->
+        <div class="catalog-controls">
+            <!-- Filter Categories -->
+            <div class="filter-categories" id="filter-categories">
+                <button class="filter-btn active" data-category="Todos">Todos</button>
+                <button class="filter-btn" data-category="Gaming">Gaming</button>
+                <button class="filter-btn" data-category="Ultrabook">Ultrabooks</button>
+                <button class="filter-btn" data-category="Profesional">Profesionales</button>
+                <button class="filter-btn" data-category="Convertible">Convertibles 2-en-1</button>
+            </div>
+
+            <!-- Sorter -->
+            <div class="sort-wrapper">
+                <label for="sort-select">Ordenar por:</label>
+                <div class="select-styled">
+                    <select id="sort-select">
+                        <option value="default">Relevancia</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="rating">Calificación</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="products-grid">
+            <!-- Dynamic products will be injected here by JS -->
+        </div>
+
+        <!-- Empty Results -->
+        <div id="no-results" class="no-results hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <h3>No encontramos portátiles que coincidan</h3>
+            <p>Prueba buscando con otros términos o cambia la categoría de los filtros.</p>
+            <button class="btn btn-primary" id="btn-reset-filters">Limpiar Filtros</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-container container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line><line x1="12" y1="17" x2="12" y2="20"></line></svg>
+                    <span>Lap<span class="gradient-text">Topia</span></span>
+                </a>
+                <p>Especialistas en computadores portátiles de gama alta y rendimiento excepcional. Redefiniendo tu experiencia de cómputo portátil.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="#catalog-section" class="footer-cat-link" data-category="Gaming">Gaming Laptops</a></li>
+                    <li><a href="#catalog-section" class="footer-cat-link" data-category="Ultrabook">Ultrabooks Elegantes</a></li>
+                    <li><a href="#catalog-section" class="footer-cat-link" data-category="Profesional">Estaciones de Trabajo</a></li>
+                    <li><a href="#catalog-section" class="footer-cat-link" data-category="Convertible">Convertibles Táctiles</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contacto e Información</h4>
+                <p>📍 Av. de la Tecnología #1024, Local 4</p>
+                <p>📞 +57 (300) 123-4567</p>
+                <p>✉️ soporte@laptopia.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 LapTopia Store. Todos los derechos reservados. Imágenes locales generadas mediante IA.</p>
+        </div>
+    </footer>
+
+    <!-- SHOPPING CART DRAWER (Lateral Panel) -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="drawer-overlay" id="cart-drawer-overlay"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>Mi Carrito</h3>
+                <button class="btn-close" id="btn-close-cart" aria-label="Cerrar carrito">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items-container" class="drawer-body">
+                <!-- Dynamic cart items will be injected here by JS -->
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="drawer-footer">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Envío</span>
+                    <span class="free-shipping">Gratis</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button id="btn-checkout" class="btn btn-primary btn-full-width">
+                    <span>Proceder al Pago</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: LOGIN / REGISTER -->
+    <div id="login-modal" class="modal">
+        <div class="modal-overlay" id="login-modal-overlay"></div>
+        <div class="modal-content glassmorphism">
+            <button class="btn-close modal-close-btn" id="btn-close-login">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <!-- Toggle form headers -->
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active">Iniciar Sesión</button>
+                <button id="tab-register" class="auth-tab">Crear Cuenta</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Correo Electrónico</label>
+                    <input type="email" id="login-email" required placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width">Ingresar</button>
+            </form>
+
+            <!-- REGISTER FORM (Hidden by default) -->
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="reg-name">Nombre Completo</label>
+                    <input type="text" id="reg-name" required placeholder="Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <input type="email" id="reg-email" required placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="reg-terms" required>
+                    <label for="reg-terms">Acepto los términos y condiciones</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width">Registrarme</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PRODUCT DETAIL -->
+    <div id="product-modal" class="modal">
+        <div class="modal-overlay" id="product-modal-overlay"></div>
+        <div class="modal-content modal-content-lg glassmorphism">
+            <button class="btn-close modal-close-btn" id="btn-close-product">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <div class="product-detail-grid" id="product-detail-content">
+                <!-- Dynamic detailed content will be injected here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CHECKOUT -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-overlay" id="checkout-modal-overlay"></div>
+        <div class="modal-content glassmorphism">
+            <button class="btn-close modal-close-btn" id="btn-close-checkout">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+
+            <!-- Form stage -->
+            <div id="checkout-form-stage">
+                <h3 class="modal-title">Finalizar Pedido</h3>
+                <p class="modal-subtitle">Por favor completa tus datos de envío para procesar tu orden.</p>
+                
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-group">
+                        <label for="checkout-address">Dirección de Entrega</label>
+                        <input type="text" id="checkout-address" required placeholder="Calle 123 #45-67, Apto 401">
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-city">Ciudad / Municipio</label>
+                        <input type="text" id="checkout-city" required placeholder="Bogotá, Medellín, Cali...">
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-phone">Teléfono de Contacto</label>
+                        <input type="tel" id="checkout-phone" required placeholder="300 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-payment">Método de Pago</label>
+                        <div class="select-styled">
+                            <select id="checkout-payment" required>
+                                <option value="cash">Pago Contra Entrega</option>
+                                <option value="bank">Transferencia Bancaria (PSE)</option>
+                                <option value="card">Tarjeta de Crédito / Débito</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">
+                        <span>Confirmar y Comprar</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success stage (Hidden by default) -->
+            <div id="checkout-success-stage" class="checkout-success-stage hidden">
+                <div class="success-icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="success-svg"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h3>¡Compra Realizada con Éxito!</h3>
+                <p>Tu orden ha sido registrada. Nos pondremos en contacto contigo pronto para coordinar el envío de tu portátil.</p>
+                <div class="order-summary-box">
+                    <p><strong>ID de Orden:</strong> <span id="success-order-id">#123456</span></p>
+                    <p><strong>Total pagado:</strong> <span id="success-order-total">$0.00</span></p>
+                </div>
+                <button id="btn-success-close" class="btn btn-primary">Volver al Catálogo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
